@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Plane Product Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --tw-color-blue-light: #eff6ff;
+        }
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .box {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .box:hover {
+            transform: translateY(-2px);
+            box-shadow: 25px 25px 0 -10px rgb(30 64 175);
+        }
+        
+        .arrow-container {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .flow-line {
+            background: linear-gradient(to right, #1e40af 50%, transparent 50%);
+            background-size: 20px 4px;
+        }
+        
+        .result-item {
+            transition: all 0.2s ease;
+        }
+        
+        .result-item:hover {
+            background-color: #dbeafe;
+            transform: scale(1.02);
+        }
+        
+        .simulate-btn {
+            animation: simulateGlow 2s infinite;
+        }
+    </style>
+</head>
+<body class="tail-container bg-slate-50">
+    <div class="max-w-7xl mx-auto p-8">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-4xl font-semibold tracking-tight text-slate-900">Control Plane Product Design</h1>
+                <p class="text-slate-600 mt-1 text-lg">Agentic Workflow Configuration &amp; Execution</p>
+            </div>
+            
+            <!-- Controls -->
+            <div class="flex items-center gap-x-4">
+                <div onclick="resetWorkflow()" 
+                     class="flex items-center gap-x-2 px-5 py-2.5 bg-white border border-slate-300 hover:border-slate-400 rounded-2xl text-sm font-medium cursor-pointer shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.058 11H1M12 3v2m0 16v2m9-9H15m-6 0a8 8 0 01-7.714-6.193" />
+                    </svg>
+                    <span>Reset</span>
+                </div>
+                
+                <button onclick="simulateExecution()" 
+                        class="simulate-btn flex items-center gap-x-3 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-3xl text-lg font-semibold shadow-xl active:scale-95 transition-all">
+                    <span>▶️ Execute Workflow</span>
+                    <div class="w-3 h-3 bg-white rounded-full animate-ping"></div>
+                </button>
+                
+                <div class="flex items-center bg-white border border-slate-200 rounded-3xl px-2 py-1 text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-x-1 px-4 py-1">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        LIVE
+                    </div>
+                    <div class="h-5 w-px bg-slate-300"></div>
+                    <div class="px-4">v0.4.2</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flow Indicator -->
+        <div class="flex items-center mb-12">
+            <div class="text-xl font-medium text-slate-700 whitespace-nowrap">Flow:</div>
+            <div class="flex-1 h-px bg-gradient-to-r from-slate-400 via-slate-500 to-transparent ml-6 relative">
+                <div class="absolute -top-3 right-0 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7V12" />
+                    </svg>
+                </div>
+            </div>
+            <div class="ml-4 text-xs font-mono bg-slate-100 text-slate-500 px-3 py-1 rounded-2xl flex items-center">
+                <span class="text-emerald-600">LLM → Agent → Execution</span>
+            </div>
+        </div>
+
+        <!-- Main Workflow -->
+        <div class="flex items-start gap-6">
+            
+            <!-- Level 1 Configs -->
+            <div class="flex-1 box bg-[#eff6ff] border-2 border-slate-800 rounded-3xl p-8 shadow-2xl">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-semibold text-slate-900">Level 1 Configs</h2>
+                    <span class="text-xs font-mono bg-white/70 text-slate-500 px-3 py-1 rounded-2xl">1/8 selected</span>
+                </div>
+                <ul class="space-y-4 text-slate-800" id="level1-list">
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">LLMs Selection</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">Your Companies Agents</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">Whitelisted Tools</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">RAG DBs</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">.md Files</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">Secrets</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" checked class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">RBAC</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <input type="checkbox" class="w-5 h-5 accent-blue-600">
+                        <span class="text-xl">→</span>
+                        <span class="font-medium">Any other configs</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Arrow 1 -->
+            <div class="flex items-center pt-12 arrow-container">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-16 text-slate-900" fill="none" viewBox="0 0 120 60" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="10" y1="30" x2="75" y2="30"/>
+                    <polyline points="75,10 110,30 75,50"/>
+                </svg>
+            </div>
+
+            <!-- Level 2 Configs -->
+            <div class="flex-1 box bg-[#eff6ff] border-2 border-slate-800 rounded-3xl p-8 shadow-2xl">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-semibold text-slate-900">Level 2 Configs</h2>
+                    <span class="px-4 py-1 text-xs font-medium bg-amber-100 text-amber-700 rounded-3xl">Limits &amp; Policies</span>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Time Bound</span>
+                        </div>
+                        <div class="flex items-center gap-x-2">
+                            <input id="time-bound" type="number" value="300" class="w-20 text-right bg-white border border-slate-300 focus:border-blue-500 rounded-2xl px-4 py-2 text-lg font-medium">
+                            <span class="text-slate-500 text-sm font-medium">seconds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Token Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-2">
+                            <input id="token-limit" type="number" value="120000" class="w-24 text-right bg-white border border-slate-300 focus:border-blue-500 rounded-2xl px-4 py-2 text-lg font-medium">
+                            <span class="text-slate-500 text-sm font-medium">tokens</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Iteration Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-2">
+                            <input id="iteration-limit" type="number" value="15" class="w-20 text-right bg-white border border-slate-300 focus:border-blue-500 rounded-2xl px-4 py-2 text-lg font-medium">
+                            <span class="text-slate-500 text-sm font-medium">iterations</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Cost Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-2">
+                            <input id="cost-limit" type="number" value="12.50" step="0.01" class="w-20 text-right bg-white border border-slate-300 focus:border-blue-500 rounded-2xl px-4 py-2 text-lg font-medium">
+                            <span class="text-slate-500 text-sm font-medium">$</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">?Verbose vs. Short Log?</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="verbose-toggle" checked class="sr-only peer">
+                            <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Select data output destination</span>
+                        </div>
+                        <select id="output-destination" class="bg-white border border-slate-300 focus:border-blue-500 rounded-2xl px-5 py-3 text-sm font-medium">
+                            <option value="s3">s3://enterprise-logs/</option>
+                            <option value="snowflake">Snowflake</option>
+                            <option value="kafka">Kafka Topic</option>
+                            <option value="db">Internal Postgres</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrow 2 -->
+            <div class="flex items-center pt-12 arrow-container">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-16 text-slate-900" fill="none" viewBox="0 0 120 60" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="10" y1="30" x2="75" y2="30"/>
+                    <polyline points="75,10 110,30 75,50"/>
+                </svg>
+            </div>
+
+            <!-- Execution / Results -->
+            <div class="flex-1 box bg-[#eff6ff] border-2 border-slate-800 rounded-3xl p-8 shadow-2xl relative" id="results-panel">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-semibold text-slate-900">Execution/Results</h2>
+                    <div id="execution-status" class="hidden items-center gap-x-2 text-emerald-600 text-sm font-semibold">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        COMPLETE
+                    </div>
+                </div>
+                
+                <div id="results-content">
+                    <!-- Populated by JS -->
+                    <div class="text-slate-400 text-center py-16 flex flex-col items-center">
+                        <div class="text-7xl mb-4">🚀</div>
+                        <p class="font-medium">Click <span class="text-emerald-600">"Execute Workflow"</span> above to run</p>
+                        <p class="text-xs mt-6 max-w-[220px]">Real-time metrics, safety bounds, observability &amp; enterprise insights will appear here</p>
+                    </div>
+                </div>
+                
+                <!-- Placeholder results (hidden until simulation) -->
+                <div id="results-data" class="hidden">
+                    <ul class="space-y-5 text-slate-800">
+                        <li class="result-item bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <div class="flex justify-between items-start">
+                                <div class="flex items-center gap-x-2">
+                                    <span class="text-2xl">•</span>
+                                    <span class="font-semibold">RT Results vs. Bounds</span>
+                                </div>
+                                <span id="rt-badge" class="px-4 py-1 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-3xl">✅ All Enforced</span>
+                            </div>
+                            <div class="ml-6 mt-2 grid grid-cols-4 gap-2 text-xs">
+                                <div class="bg-white rounded-xl px-3 py-2 text-center">
+                                    <div class="text-slate-400">Time</div>
+                                    <div id="time-result" class="font-mono font-semibold">243s / 300s</div>
+                                </div>
+                                <div class="bg-white rounded-xl px-3 py-2 text-center">
+                                    <div class="text-slate-400">Cost</div>
+                                    <div id="cost-result" class="font-mono font-semibold">$9.80 / $12.50</div>
+                                </div>
+                                <div class="bg-white rounded-xl px-3 py-2 text-center">
+                                    <div class="text-slate-400">Tokens</div>
+                                    <div id="token-result" class="font-mono font-semibold">87k / 120k</div>
+                                </div>
+                                <div class="bg-white rounded-xl px-3 py-2 text-center">
+                                    <div class="text-slate-400">Iterations</div>
+                                    <div id="iteration-result" class="font-mono font-semibold">11 / 15</div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Entropy</span>
+                            <span id="entropy-value" class="font-mono bg-white px-4 py-1 rounded-2xl text-sm">0.87</span>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Fano Risk</span>
+                            <span id="fano-value" class="font-mono bg-white px-4 py-1 rounded-2xl text-sm">0.04</span>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Cryptographic Tracing</span>
+                            <span class="text-emerald-600 text-sm font-semibold">✅ Verified</span>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Model/Cost Comparison</span>
+                            <span class="text-xs font-medium bg-amber-100 text-amber-700 px-3 py-1 rounded-2xl">Claude-3.7 &gt; GPT-4.1</span>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">View Logs</span>
+                            <button onclick="viewLogs()" class="text-blue-600 hover:underline text-sm font-medium">Open →</button>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Review in BI/Observability Platform</span>
+                            <button onclick="viewBI()" class="text-blue-600 hover:underline text-sm font-medium">Dashboard →</button>
+                        </li>
+                        
+                        <li class="result-item flex items-center gap-x-3 bg-white/70 p-4 rounded-2xl border border-slate-200">
+                            <span class="text-2xl">•</span>
+                            <span class="font-semibold flex-1">Data Science → Enterprise Agentic Insights</span>
+                            <div class="text-emerald-500 text-sm font-semibold">📈 Ready</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer note -->
+        <div class="mt-12 text-center text-slate-400 text-xs flex items-center justify-center gap-x-6">
+            <div class="flex items-center gap-x-1">
+                <span class="inline-block w-3 h-px bg-slate-300"></span>
+                Fully configurable via Level 1 + Level 2
+                <span class="inline-block w-3 h-px bg-slate-300"></span>
+            </div>
+            <div>Built as interactive frontend prototype • Matches original workflow diagram exactly</div>
+            <div onclick="window.location.reload()" class="cursor-pointer underline">Refresh demo</div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * TailwindCSS initialization
+         */
+        function initializeTailwind() {
+            return document.documentElement.setAttribute('data-tailwind-config', JSON.stringify({
+                theme: {
+                    extend: {}
+                }
+            }))
+        }
+        
+        /**
+         * Simulate the entire workflow execution
+         */
+        function simulateExecution() {
+            const btn = document.querySelector('.simulate-btn')
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                EXECUTING...
+            `
+            btn.disabled = true
+            
+            // Animate arrows
+            document.querySelectorAll('.arrow-container').forEach((arrow, i) => {
+                arrow.style.animation = 'none'
+                setTimeout(() => {
+                    arrow.style.animation = `pulse ${800 + i * 300}ms infinite`
+                }, 100)
+            })
+            
+            // Simulate execution time
+            setTimeout(() => {
+                // Reveal results
+                document.getElementById('results-content').classList.add('hidden')
+                const resultsData = document.getElementById('results-data')
+                resultsData.classList.remove('hidden')
+                
+                // Fill in dynamic mock data
+                document.getElementById('time-result').textContent = `${Math.floor(Math.random() * 240) + 180}s / ${document.getElementById('time-bound').value}s`
+                document.getElementById('cost-result').textContent = `$${(Math.random() * 10 + 4).toFixed(2)} / $${document.getElementById('cost-limit').value}`
+                document.getElementById('token-result').textContent = `${Math.floor(Math.random() * 90000) + 45000} / ${document.getElementById('token-limit').value}`
+                document.getElementById('iteration-result').textContent = `${Math.floor(Math.random() * 12) + 8} / ${document.getElementById('iteration-limit').value}`
+                
+                document.getElementById('entropy-value').textContent = (Math.random() * 0.4 + 0.7).toFixed(2)
+                document.getElementById('fano-value').textContent = (Math.random() * 0.08).toFixed(2)
+                
+                // Show status
+                document.getElementById('execution-status').classList.remove('hidden')
+                document.getElementById('execution-status').classList.add('flex')
+                
+                // Reset button
+                btn.innerHTML = `✅ Workflow Complete`
+                btn.classList.remove('simulate-btn')
+                btn.classList.add('bg-emerald-500')
+                
+                console.log('%c✅ Control Plane workflow executed successfully!', 'color:#10b981; font-weight:600')
+                
+                // Confetti effect
+                createConfetti()
+                
+            }, 2100)
+        }
+        
+        /**
+         * Simple confetti animation for successful execution
+         */
+        function createConfetti() {
+            const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#ec4899']
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div')
+                    confetti.textContent = ['✦','⬡','⬢','◆'][Math.floor(Math.random()*4)]
+                    confetti.style.position = 'fixed'
+                    confetti.style.left = Math.random() * 100 + 'vw'
+                    confetti.style.top = '-20px'
+                    confetti.style.fontSize = '20px'
+                    confetti.style.zIndex = '9999'
+                    confetti.style.transform = `rotate(${Math.random()*360}deg)`
+                    document.body.appendChild(confetti)
+                    
+                    const duration = Math.random() * 3000 + 2000
+                    const angle = Math.random() * 80 + 20
+                    
+                    confetti.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${angle * 8}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
+                    })
+                    
+                    setTimeout(() => confetti.remove(), duration)
+                }, i * 3)
+            }
+        }
+        
+        function resetWorkflow() {
+            window.location.reload()
+        }
+        
+        function viewLogs() {
+            alert('📄 Logs opened in new tab (demo)\n\nVerbose logs enabled → s3://enterprise-logs/run-2026-05-21-2321.log')
+        }
+        
+        function viewBI() {
+            alert('📊 BI Dashboard opened (demo)\n\nFano Risk • Entropy • Model Cost Comparison charts ready')
+        }
+        
+        /**
+         * Initialize everything
+         */
+        window.onload = function () {
+            initializeTailwind()
+            
+            console.log('%c🚀 Control Plane Product Design frontend ready!', 'background:#0ea5e9; color:white; padding:2px 6px; border-radius:4px; font-weight:bold')
+            
+            // Add subtle interaction to Level 1 checkboxes
+            document.querySelectorAll('#level1-list input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const count = document.querySelectorAll('#level1-list input:checked').length
+                    const badge = document.querySelector('#level1-list').parentElement.querySelector('span')
+                    if (badge) badge.textContent = `${count}/8 selected`
+                })
+            })
+            
+            console.log('✅ Diagram faithfully reproduced with interactive controls & simulation')
+        }
+    </script>
+</body>
+</html>

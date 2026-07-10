@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Plane • Financial Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap');
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .header-green {
+            background-color: #166534;
+        }
+        
+        .step-active {
+            border-color: #166534;
+            color: #166534;
+        }
+        
+        .card {
+            transition: box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgb(22 101 52);
+        }
+        
+        .step-line {
+            height: 3px;
+            background: #166534;
+        }
+    </style>
+</head>
+<body class="tail-container bg-slate-50 min-h-screen">
+    <!-- Top Header -->
+    <header class="header-green text-white">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-white rounded-2xl flex items-center justify-center text-[#166534] font-bold text-2xl">C</div>
+                <div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Control Plane</h1>
+                    <p class="text-emerald-100 text-sm -mt-1">Financial Services • Regulated Environment</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-8 text-sm font-medium">
+                <div class="flex items-center gap-x-2">
+                    <span class="inline-flex items-center px-3 py-1 rounded-3xl bg-emerald-800 text-emerald-100 text-xs font-semibold">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-1"></span>
+                        COMPLIANCE ACTIVE
+                    </span>
+                </div>
+                <div class="flex items-center gap-x-6">
+                    <a href="#" class="hover:text-emerald-200 flex items-center gap-x-1">
+                        <span>Audit Trail</span>
+                        <span class="text-xs bg-emerald-800 px-2 py-px rounded">ON</span>
+                    </a>
+                    <div class="flex items-center gap-x-1 text-emerald-100">
+                        <span>RBAC</span>
+                        <span class="text-emerald-300">•</span>
+                        <span class="font-medium">Admin</span>
+                    </div>
+                    <div class="h-8 w-8 bg-emerald-800 rounded-2xl flex items-center justify-center text-lg">👔</div>
+                </div>
+            </div>
+            
+            <div class="text-xs font-mono bg-emerald-800 text-emerald-100 px-4 py-2 rounded-3xl flex items-center">
+                SESSION • MAY 21, 2026 • 23:31 EDT
+            </div>
+        </div>
+        
+        <!-- Stepper -->
+        <div class="max-w-7xl mx-auto px-8 pb-6">
+            <div class="flex items-center justify-between">
+                <!-- Step 1 -->
+                <div onclick="goToStep(1)" id="step-1-header" class="step-header flex-1 flex items-center cursor-pointer">
+                    <div class="flex items-center gap-x-4 w-full">
+                        <div id="step-1-circle" class="w-9 h-9 flex items-center justify-center rounded-2xl border-2 border-white text-white font-semibold bg-[#166534]">1</div>
+                        <div class="flex-1">
+                            <div class="text-emerald-100 text-xs font-medium tracking-widest">STEP 1</div>
+                            <div class="font-semibold text-white">Level 1 Configs</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-line flex-1 mx-4"></div>
+                
+                <!-- Step 2 -->
+                <div onclick="goToStep(2)" id="step-2-header" class="step-header flex-1 flex items-center cursor-pointer">
+                    <div class="flex items-center gap-x-4 w-full">
+                        <div id="step-2-circle" class="w-9 h-9 flex items-center justify-center rounded-2xl border-2 border-white text-white font-semibold bg-[#166534]">2</div>
+                        <div class="flex-1">
+                            <div class="text-emerald-100 text-xs font-medium tracking-widest">STEP 2</div>
+                            <div class="font-semibold text-white">Level 2 Configs</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-line flex-1 mx-4"></div>
+                
+                <!-- Step 3 -->
+                <div onclick="goToStep(3)" id="step-3-header" class="step-header flex-1 flex items-center cursor-pointer">
+                    <div class="flex items-center gap-x-4 w-full">
+                        <div id="step-3-circle" class="w-9 h-9 flex items-center justify-center rounded-2xl border-2 border-white text-white font-semibold bg-[#166534]">3</div>
+                        <div class="flex-1">
+                            <div class="text-emerald-100 text-xs font-medium tracking-widest">STEP 3</div>
+                            <div class="font-semibold text-white">Execution &amp; Results</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-8 py-8">
+        
+        <!-- STEP 1: Level 1 Configs -->
+        <div id="step-1" class="step-content">
+            <div class="flex justify-between items-baseline mb-8">
+                <div>
+                    <h2 class="text-3xl font-semibold text-slate-900">Level 1 Configs</h2>
+                    <p class="text-slate-600">Foundational components and data sources</p>
+                </div>
+                <div class="text-sm font-medium text-emerald-700 flex items-center gap-x-2">
+                    <span class="px-4 py-2 bg-white border border-emerald-200 rounded-3xl">Compliance Verified</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-6">
+                <div class="card bg-white border border-slate-200 rounded-3xl p-6">
+                    <ul class="space-y-5" id="level1-list">
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">LLMs Selection</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">Your Companies Agents</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">Whitelisted Tools</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">RAG DBs</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">.md Files</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">Secrets</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" checked class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">RBAC</span>
+                            </div>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <div class="flex items-center gap-x-4">
+                                <input type="checkbox" class="w-5 h-5 accent-emerald-700">
+                                <span class="text-xl leading-none">→</span>
+                                <span class="font-medium text-slate-800">Any other configs</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Level 2 Configs -->
+        <div id="step-2" class="step-content hidden">
+            <div class="flex justify-between items-baseline mb-8">
+                <div>
+                    <h2 class="text-3xl font-semibold text-slate-900">Level 2 Configs</h2>
+                    <p class="text-slate-600">Runtime policies, bounds &amp; output settings</p>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 max-w-2xl">
+                <div class="space-y-8">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Time Bound</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <input id="time-bound" type="number" value="300" class="w-24 text-right border border-slate-300 focus:border-emerald-600 rounded-2xl px-5 py-3 text-lg">
+                            <span class="text-slate-500">seconds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Token Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <input id="token-limit" type="number" value="120000" class="w-28 text-right border border-slate-300 focus:border-emerald-600 rounded-2xl px-5 py-3 text-lg">
+                            <span class="text-slate-500">tokens</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Iteration Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <input id="iteration-limit" type="number" value="15" class="w-20 text-right border border-slate-300 focus:border-emerald-600 rounded-2xl px-5 py-3 text-lg">
+                            <span class="text-slate-500">iterations</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Set Cost Limit</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <input id="cost-limit" type="number" value="12.50" step="0.01" class="w-24 text-right border border-slate-300 focus:border-emerald-600 rounded-2xl px-5 py-3 text-lg">
+                            <span class="text-slate-500">$ USD</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Verbose vs. Short Log</span>
+                        </div>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="verbose-toggle" checked class="w-5 h-5 accent-emerald-700">
+                            <span class="ml-3 text-slate-700">Verbose logging enabled</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-xl">→</span>
+                            <span class="font-medium">Data output destination</span>
+                        </div>
+                        <select id="output-destination" class="border border-slate-300 focus:border-emerald-600 rounded-2xl px-6 py-4">
+                            <option value="s3">s3://enterprise-logs/compliance/</option>
+                            <option value="snowflake">Snowflake • FINANCE_DB</option>
+                            <option value="kafka">Kafka • audit-topic</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: Execution & Results -->
+        <div id="step-3" class="step-content hidden">
+            <div class="flex justify-between items-baseline mb-8">
+                <div>
+                    <h2 class="text-3xl font-semibold text-slate-900">Execution &amp; Results</h2>
+                    <p class="text-slate-600">Run workflow and review real-time outcomes</p>
+                </div>
+            </div>
+            
+            <div id="pre-execution" class="bg-white border border-slate-200 rounded-3xl p-8">
+                <div class="max-w-md mx-auto text-center py-12">
+                    <div class="mx-auto w-16 h-16 bg-emerald-100 text-emerald-700 rounded-3xl flex items-center justify-center text-4xl mb-6">📋</div>
+                    <h3 class="text-xl font-semibold mb-2">Ready to Execute</h3>
+                    <p class="text-slate-600 mb-8">All Level 1 and Level 2 configurations have been reviewed and meet regulatory standards.</p>
+                    <button onclick="executeWorkflow()" 
+                            class="w-full max-w-xs mx-auto bg-[#166534] hover:bg-emerald-800 text-white font-semibold py-5 rounded-3xl text-lg flex items-center justify-center gap-x-3">
+                        EXECUTE WORKFLOW
+                        <span class="text-2xl">→</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results (shown after execution) -->
+            <div id="post-execution" class="hidden">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white border border-emerald-200 rounded-3xl p-6">
+                        <h4 class="font-semibold text-lg mb-4 flex items-center gap-x-2">
+                            <span>RT Results vs. Bounds</span>
+                            <span class="text-emerald-600 text-sm font-medium px-3 py-1 bg-emerald-100 rounded-3xl">✅ All Enforced</span>
+                        </h4>
+                        <div class="grid grid-cols-4 gap-4 text-center">
+                            <div class="bg-slate-50 rounded-2xl p-4">
+                                <div class="text-xs text-slate-500">TIME</div>
+                                <div id="result-time" class="font-mono font-semibold text-xl">243s / 300s</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-4">
+                                <div class="text-xs text-slate-500">COST</div>
+                                <div id="result-cost" class="font-mono font-semibold text-xl">$9.80 / $12.50</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-4">
+                                <div class="text-xs text-slate-500">TOKENS</div>
+                                <div id="result-tokens" class="font-mono font-semibold text-xl">87k / 120k</div>
+                            </div>
+                            <div class="bg-slate-50 rounded-2xl p-4">
+                                <div class="text-xs text-slate-500">ITERATIONS</div>
+                                <div id="result-iterations" class="font-mono font-semibold text-xl">11 / 15</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex justify-between items-center">
+                            <div class="font-medium">Entropy</div>
+                            <div id="result-entropy" class="font-mono text-xl">0.87</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex justify-between items-center">
+                            <div class="font-medium">Fano Risk</div>
+                            <div id="result-fano" class="font-mono text-xl">0.04</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex justify-between items-center">
+                            <div class="font-medium">Cryptographic Tracing</div>
+                            <div class="text-emerald-700 font-semibold">✅ Verified</div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 flex justify-between items-center">
+                            <div class="font-medium">Model / Cost Comparison</div>
+                            <div class="text-xs bg-amber-100 text-amber-700 px-4 py-2 rounded-3xl">Claude-3.7 • Lower cost</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex gap-6">
+                    <button onclick="viewLogs()" class="flex-1 py-6 border border-slate-300 hover:border-slate-400 rounded-3xl text-slate-700 font-medium flex items-center justify-center gap-x-3">
+                        View Full Logs
+                        <span class="text-xl">📄</span>
+                    </button>
+                    <button onclick="viewBI()" class="flex-1 py-6 border border-slate-300 hover:border-slate-400 rounded-3xl text-slate-700 font-medium flex items-center justify-center gap-x-3">
+                        Open BI / Observability
+                        <span class="text-xl">📊</span>
+                    </button>
+                    <button onclick="viewInsights()" class="flex-1 py-6 bg-[#166534] text-white rounded-3xl font-medium flex items-center justify-center gap-x-3">
+                        Enterprise Agentic Insights
+                        <span class="text-xl">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-6 px-8 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <button onclick="previousStep()" 
+                    id="btn-back"
+                    class="px-8 py-4 border border-slate-300 text-slate-700 rounded-3xl font-medium hover:bg-slate-50 flex items-center gap-x-2">
+                ← Back
+            </button>
+            
+            <div class="flex items-center gap-x-4">
+                <button onclick="saveDraft()" 
+                        class="px-8 py-4 text-slate-600 font-medium rounded-3xl hover:bg-slate-100">
+                    Save Draft
+                </button>
+                <button onclick="cancelWorkflow()" 
+                        class="px-8 py-4 text-slate-500 font-medium rounded-3xl hover:bg-slate-100">
+                    Cancel
+                </button>
+                <button onclick="nextStep()" 
+                        id="btn-next"
+                        class="px-10 py-4 bg-[#166534] text-white font-semibold rounded-3xl flex items-center gap-x-3">
+                    Next →
+                </button>
+            </div>
+            
+            <div class="text-xs text-slate-400 font-mono">Audit ID: CP-20260521-1123 • Version 4.2.1</div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        function initializeTailwind() {
+            return document.documentElement.setAttribute('data-tailwind-config', JSON.stringify({ theme: { extend: {} } }));
+        }
+        
+        function showStep(step) {
+            currentStep = step;
+            
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            // Show current
+            const activeStep = document.getElementById(`step-${step}`);
+            if (activeStep) activeStep.classList.remove('hidden');
+            
+            // Update stepper visuals
+            for (let i = 1; i <= totalSteps; i++) {
+                const circle = document.getElementById(`step-${i}-circle`);
+                const header = document.getElementById(`step-${i}-header`);
+                
+                if (i < currentStep) {
+                    circle.innerHTML = '✓';
+                    circle.classList.add('bg-emerald-600', 'border-emerald-600');
+                    circle.classList.remove('bg-[#166534]');
+                } else if (i === currentStep) {
+                    circle.innerHTML = i;
+                    circle.classList.add('bg-[#166534]', 'border-white');
+                } else {
+                    circle.innerHTML = i;
+                    circle.classList.remove('bg-emerald-600', 'border-emerald-600');
+                    circle.classList.add('bg-[#166534]');
+                }
+            }
+            
+            // Update bottom buttons
+            const backBtn = document.getElementById('btn-back');
+            const nextBtn = document.getElementById('btn-next');
+            
+            backBtn.style.display = currentStep === 1 ? 'none' : 'flex';
+            
+            if (currentStep === totalSteps) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'flex';
+                nextBtn.textContent = 'Next →';
+            }
+        }
+        
+        function goToStep(step) {
+            if (step > currentStep + 1) return; // prevent skipping ahead
+            showStep(step);
+        }
+        
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        }
+        
+        function previousStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+        
+        function executeWorkflow() {
+            // Hide pre-execution panel
+            document.getElementById('pre-execution').classList.add('hidden');
+            
+            // Show results
+            const post = document.getElementById('post-execution');
+            post.classList.remove('hidden');
+            
+            // Populate realistic results
+            document.getElementById('result-time').textContent = `${Math.floor(Math.random()*80 + 220)}s / ${document.getElementById('time-bound').value}s`;
+            document.getElementById('result-cost').textContent = `$${(Math.random()*8 + 4).toFixed(2)} / $${document.getElementById('cost-limit').value}`;
+            document.getElementById('result-tokens').textContent = `${Math.floor(Math.random()*40000 + 70000)} / ${document.getElementById('token-limit').value}`;
+            document.getElementById('result-iterations').textContent = `${Math.floor(Math.random()*5 + 10)} / ${document.getElementById('iteration-limit').value}`;
+            
+            document.getElementById('result-entropy').textContent = (0.75 + Math.random() * 0.2).toFixed(2);
+            document.getElementById('result-fano').textContent = (0.01 + Math.random() * 0.06).toFixed(2);
+        }
+        
+        function saveDraft() {
+            alert('✅ Draft saved to compliance vault\nAudit ID: CP-20260521-1123');
+        }
+        
+        function cancelWorkflow() {
+            if (confirm('Cancel this workflow configuration?')) {
+                window.location.reload();
+            }
+        }
+        
+        function viewLogs() {
+            alert('📄 Full execution logs opened in secure viewer\n(Verbose mode enabled)');
+        }
+        
+        function viewBI() {
+            alert('📊 BI / Observability dashboard loaded\nFano Risk, Entropy, and model comparison charts available');
+        }
+        
+        function viewInsights() {
+            alert('📈 Enterprise Agentic Insights generated\nReady for Data Science review');
+        }
+        
+        // Initialize
+        window.onload = function () {
+            initializeTailwind();
+            showStep(1);
+            
+            console.log('%cControl Plane – Regulated Financial Services Workflow Ready', 'color:#166534; font-weight:600; font-size:13px');
+        };
+    </script>
+</body>
+</html>
